@@ -9,26 +9,61 @@ import ThankYou from './ThankYou';
 
 function App() {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [showInvitation, setShowInvitation] = useState(false);
-  const [dateRevealed, setDateRevealed] = useState(false);
+  const audioRef = useRef(null);
+const [isPlaying, setIsPlaying] = useState(false);
+const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+const [showInvitation, setShowInvitation] = useState(false);
+const [dateRevealed, setDateRevealed] = useState(false);
 
-  const startVideo = async () => {
-    try {
-      await videoRef.current.play();
-      setIsPlaying(true);
-    } catch (error) {
-      console.error('Video could not start:', error);
-    }
-  };
+const startVideo = async () => {
+  try {
+    await videoRef.current.play();
+    setIsPlaying(true);
+  } catch (error) {
+    console.error('Video could not start:', error);
+  }
+};
 
-  const handleVideoEnd = () => {
-    setIsPlaying(false);
-    setShowInvitation(true);
-  };
+const toggleMusic = () => {
+  if (!audioRef.current) return;
+
+  if (audioRef.current.paused) {
+    audioRef.current.play()
+      .then(() => setIsMusicPlaying(true))
+      .catch((error) => {
+        console.error('Music could not resume:', error);
+      });
+  } else {
+    audioRef.current.pause();
+    setIsMusicPlaying(false);
+  }
+};
+
+const handleVideoEnd = () => {
+  setIsPlaying(false);
+  setShowInvitation(true);
+
+  if (audioRef.current) {
+    audioRef.current.volume = 0.35;
+
+    audioRef.current.play()
+      .then(() => setIsMusicPlaying(true))
+      .catch((error) => {
+        console.error('Background music could not start:', error);
+        setIsMusicPlaying(false);
+      });
+  }
+};
 
   return (
     <main className="wedding-site">
+
+      <audio
+  ref={audioRef}
+  src="/hijre mohabbat.mp3"
+  loop
+  preload="auto"
+/>
 
       {!showInvitation ? (
         <section className="opening-screen">
@@ -293,6 +328,14 @@ function App() {
 </div>
 
       )}
+
+      <button
+  className="music-toggle"
+  onClick={toggleMusic}
+  aria-label={isMusicPlaying ? 'Pause background music' : 'Play background music'}
+>
+  {isMusicPlaying ? '♫' : '♪'}
+</button>
 
     </main>
   );
