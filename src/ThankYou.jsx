@@ -82,6 +82,18 @@ function ThankYou() {
           ❧ ❀ ❧
         </div>
 
+        <div className="designer-credit reveal-item">
+  <span>DESIGNED WITH LOVE BY</span>
+
+  <a
+    href="https://www.instagram.com/vows_invitation/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Vows_Invitation
+  </a>
+</div>
+
       </div>
     </section>
   );
