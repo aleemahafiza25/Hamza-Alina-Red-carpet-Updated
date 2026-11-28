@@ -27,10 +27,14 @@ const [isOpening, setIsOpening] = useState(false);
 const startCurtainOpening = () => {
   if (isOpening) return;
 
+  // Start curtain animation immediately
   setIsOpening(true);
 
+  // Start background music immediately on tap
   if (audioRef.current) {
-    audioRef.current.volume = 0.55;
+    audioRef.current.volume = 0.60;
+
+    audioRef.current.currentTime = 0;
 
     audioRef.current.play()
       .then(() => setIsMusicPlaying(true))
@@ -40,6 +44,7 @@ const startCurtainOpening = () => {
       });
   }
 
+  // Reveal invitation after curtain animation
   setTimeout(() => {
     setShowInvitation(true);
   }, 3450);
