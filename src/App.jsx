@@ -30,7 +30,7 @@ const startCurtainOpening = () => {
   setIsOpening(true);
 
   if (audioRef.current) {
-    audioRef.current.volume = 0.35;
+    audioRef.current.volume = 0.55;
 
     audioRef.current.play()
       .then(() => setIsMusicPlaying(true))
