@@ -1038,7 +1038,7 @@ body {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  z-index: 50;
+  z-index: 5;
 }
 
 .date-reveal-page .hibiscus-petal {
@@ -5470,4 +5470,173 @@ and (min-height: 700px) {
 
 .designer-credit a {
   font-size: 16px;
+}
+
+
+/* =========================================
+   CURTAIN OPENING
+   Adapted from the original Farwah-Ahmed
+   curtain animation
+========================================= */
+
+.opening-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 500px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #120204;
+}
+
+/* Your existing first-page design */
+
+.opening-background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  transition: transform 3.4s cubic-bezier(0.65, 0, 0.20, 1);
+}
+
+/* Curtains */
+
+.opening-curtain {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 3.4s cubic-bezier(0.65, 0, 0.20, 1);
+}
+
+.curtain-art {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  background-image: url("/frame01-closed.jpg");
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+}
+
+/* Left curtain */
+
+.curtain-left {
+  left: 0;
+}
+
+.curtain-left .curtain-art {
+  left: 0;
+  background-position: left center;
+}
+
+/* Right curtain */
+
+.curtain-right {
+  right: 0;
+}
+
+.curtain-right .curtain-art {
+  right: 0;
+  background-position: right center;
+}
+
+/* Darkness overlay */
+
+.opening-darkness {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 0, 3, 0.18) 0%,
+    rgba(8, 0, 2, 0.76) 100%
+  );
+  transition: opacity 3.4s ease;
+}
+
+/* Golden light */
+
+
+
+/* Opening button stays above the curtains */
+
+.opening-screen .tap-overlay {
+  z-index: 20;
+  cursor: pointer;
+}
+
+/* Start the animation */
+
+.opening-screen.is-opening .curtain-left {
+  transform: translateX(-105%);
+}
+
+.opening-screen.is-opening .curtain-right {
+  transform: translateX(105%);
+}
+
+.opening-screen.is-opening .opening-background {
+  transform: scale(1);
+}
+
+.opening-screen.is-opening .opening-darkness {
+  opacity: 0;
+}
+
+
+
+.opening-screen.is-opening .tap-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+/* Small-screen adjustment */
+
+@media (max-width: 600px) {
+  .opening-screen {
+    min-height: 500px;
+  }
+}
+
+/* Respect reduced-motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-curtain,
+  .opening-background,
+  .opening-darkness{
+    transition-duration: 3.4s;
+  }
+}
+
+/* Opening curtain stays above the invitation pages */
+.opening-screen {
+  position: fixed !important;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+}
+
+/* First-page text fades in during curtain movement */
+.invitation-pages .invitation-content {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.invitation-pages.is-opening .invitation-content {
+  opacity: 1;
+  transition-delay: 0.55s;
 }

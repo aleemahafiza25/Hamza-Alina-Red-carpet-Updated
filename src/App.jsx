@@ -8,20 +8,41 @@ import Venue from './Venue';
 import ThankYou from './ThankYou';
 
 function App() {
-  const videoRef = useRef(null);
-  const audioRef = useRef(null);
-const [isPlaying, setIsPlaying] = useState(false);
+const audioRef = useRef(null);
+
 const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 const [showInvitation, setShowInvitation] = useState(false);
 const [dateRevealed, setDateRevealed] = useState(false);
+const [isOpening, setIsOpening] = useState(false);
 
-const startVideo = async () => {
-  try {
-    await videoRef.current.play();
-    setIsPlaying(true);
-  } catch (error) {
-    console.error('Video could not start:', error);
+// const startVideo = async () => {
+//   try {
+//     await videoRef.current.play();
+//     setIsPlaying(true);
+//   } catch (error) {
+//     console.error('Video could not start:', error);
+//   }
+// };
+
+const startCurtainOpening = () => {
+  if (isOpening) return;
+
+  setIsOpening(true);
+
+  if (audioRef.current) {
+    audioRef.current.volume = 0.35;
+
+    audioRef.current.play()
+      .then(() => setIsMusicPlaying(true))
+      .catch((error) => {
+        console.error('Background music could not start:', error);
+        setIsMusicPlaying(false);
+      });
   }
+
+  setTimeout(() => {
+    setShowInvitation(true);
+  }, 3450);
 };
 
 const toggleMusic = () => {
@@ -39,21 +60,21 @@ const toggleMusic = () => {
   }
 };
 
-const handleVideoEnd = () => {
-  setIsPlaying(false);
-  setShowInvitation(true);
+// const handleVideoEnd = () => {
+//   setIsPlaying(false);
+//   setShowInvitation(true);
 
-  if (audioRef.current) {
-    audioRef.current.volume = 0.35;
+//   if (audioRef.current) {
+//     audioRef.current.volume = 0.35;
 
-    audioRef.current.play()
-      .then(() => setIsMusicPlaying(true))
-      .catch((error) => {
-        console.error('Background music could not start:', error);
-        setIsMusicPlaying(false);
-      });
-  }
-};
+//     audioRef.current.play()
+//       .then(() => setIsMusicPlaying(true))
+//       .catch((error) => {
+//         console.error('Background music could not start:', error);
+//         setIsMusicPlaying(false);
+//       });
+//   }
+// };
 
   return (
     <main className="wedding-site">
@@ -62,33 +83,11 @@ const handleVideoEnd = () => {
   ref={audioRef}
   src="/hijre mohabbat.mp3"
   loop
-  preload="auto"
+  preload="none"
 />
 
-      {!showInvitation ? (
-        <section className="opening-screen">
-          <video
-            ref={videoRef}
-            className="opening-video"
-            src="/opening.mp4"
-            playsInline
-            preload="auto"
-            onEnded={handleVideoEnd}
-          />
-
-          {!isPlaying && (
-            <button
-              className="tap-overlay"
-              onClick={startVideo}
-            >
-              <span className="tap-text">TAP TO BEGIN</span>
-              <span className="tap-decoration">✧</span>
-            </button>
-          )}
-        </section>
-      ) : (
-
-<div className="invitation-pages">
+<div className={`invitation-pages ${isOpening ? 'is-opening' : ''}`}>
+  
 
   {/* PAGE 1 - GRAND INVITATION */}
   <section className="invitation-page">
@@ -327,8 +326,37 @@ const handleVideoEnd = () => {
 <ThankYou />
 </div>
 
-      )}
+{!showInvitation && (
+  <section className={`opening-screen ${isOpening ? 'is-opening' : ''}`}>
 
+    <img
+      src="/first-page-bg.png"
+      alt=""
+      className="opening-background"
+    />
+
+    <div className="opening-curtain curtain-left">
+      <div className="curtain-art"></div>
+    </div>
+
+    <div className="opening-curtain curtain-right">
+      <div className="curtain-art"></div>
+    </div>
+
+    <div className="opening-darkness"></div>
+
+    {!isOpening && (
+      <button
+        className="tap-overlay"
+        onClick={startCurtainOpening}
+      >
+        <span className="tap-text">TAP TO OPEN</span>
+        <span className="tap-decoration">✦</span>
+      </button>
+    )}
+
+  </section>
+)}
       <button
   className="music-toggle"
   onClick={toggleMusic}

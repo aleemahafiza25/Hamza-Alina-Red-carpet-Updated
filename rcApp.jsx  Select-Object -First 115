@@ -1,0 +1,10 @@
+warning: in the working copy of 'src/App.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/App.jsx', LF will be replaced by CRLF the next time Git touches it
+ public/countdown-bg.png |  Bin [31m3183683[m -> [32m0[m bytes
+ public/darenijath.mp3   |  Bin [31m49064562[m -> [32m0[m bytes
+ public/date-bg2.png     |  Bin [31m3181153[m -> [32m0[m bytes
+ public/k.png            |  Bin [31m2485096[m -> [32m0[m bytes
+ src/App.backup.css      | 5319 [31m-----------------------------------------------[m
+ src/App.css             |    2 [32m+[m[31m-[m
+ src/App.jsx             |    2 [32m+[m[31m-[m
+ 7 files changed, 2 insertions(+), 5321 deletions(-)
