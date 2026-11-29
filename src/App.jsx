@@ -27,24 +27,27 @@ const [isOpening, setIsOpening] = useState(false);
 const startCurtainOpening = () => {
   if (isOpening) return;
 
-  // Start curtain animation immediately
-  setIsOpening(true);
-
-  // Start background music immediately on tap
+  // Start music immediately on the user's tap
   if (audioRef.current) {
     audioRef.current.volume = 0.60;
-
     audioRef.current.currentTime = 0;
 
-    audioRef.current.play()
-      .then(() => setIsMusicPlaying(true))
-      .catch((error) => {
-        console.error('Background music could not start:', error);
-        setIsMusicPlaying(false);
-      });
+    const playPromise = audioRef.current.play();
+
+    if (playPromise) {
+      playPromise
+        .then(() => setIsMusicPlaying(true))
+        .catch((error) => {
+          console.error('Music playback failed:', error);
+          setIsMusicPlaying(false);
+        });
+    }
   }
 
-  // Reveal invitation after curtain animation
+  // Start curtain animation on the same tap
+  setIsOpening(true);
+
+  // Remove curtain overlay after animation
   setTimeout(() => {
     setShowInvitation(true);
   }, 3450);
@@ -88,7 +91,7 @@ const toggleMusic = () => {
   ref={audioRef}
   src="/hijre mohabbat.mp3"
   loop
-  preload="none"
+  preload="auto"
 />
 
 <div className={`invitation-pages ${isOpening ? 'is-opening' : ''}`}>
