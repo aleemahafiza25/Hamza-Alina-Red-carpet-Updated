@@ -5704,3 +5704,52 @@ and (min-height: 700px) {
 .invitation-page .scroll-indicator .reveal-item {
   transition-delay: 5.15s !important;
 }
+
+
+/* Bismillah, ornament and subtitle */
+.invitation-content > .bismillah {
+  transition-delay: 0.1s !important;
+}
+
+.invitation-content > .top-ornament {
+  transition-delay: 0.25s !important;
+}
+
+.invitation-content > .invitation-subtitle {
+  transition-delay: 0.4s !important;
+}
+
+/* Couple's names and family details */
+.invitation-content h1 > .person-name {
+  transition-delay: 0.55s !important;
+}
+
+.invitation-content h1 > .parent-name:nth-child(2) {
+  transition-delay: 0.7s !important;
+}
+
+.invitation-content h1 > .ampersand {
+  transition-delay: 0.85s !important;
+}
+
+.invitation-content h1 > .person-name2 {
+  transition-delay: 1s !important;
+}
+
+.invitation-content h1 > .parent-name:nth-child(5) {
+  transition-delay: 1.15s !important;
+}
+
+/* Invitation message and ornament */
+.invitation-content > .invitation-description {
+  transition-delay: 1.3s !important;
+}
+
+.invitation-content > .bottom-ornament {
+  transition-delay: 1.45s !important;
+}
+
+/* Scroll indicator */
+.invitation-page .scroll-indicator .reveal-item {
+  transition-delay: 1.6s !important;
+}
