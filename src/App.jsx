@@ -14,6 +14,7 @@ const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 const [showInvitation, setShowInvitation] = useState(false);
 const [dateRevealed, setDateRevealed] = useState(false);
 const [isOpening, setIsOpening] = useState(false);
+const [showFirstPageText, setShowFirstPageText] = useState(false);
 
 // const startVideo = async () => {
 //   try {
@@ -48,9 +49,10 @@ const startCurtainOpening = () => {
   setIsOpening(true);
 
   // Remove curtain overlay after animation
-  setTimeout(() => {
-    setShowInvitation(true);
-  }, 3450);
+ setTimeout(() => {
+  setShowInvitation(true);
+  setShowFirstPageText(true);
+}, 3450);
 };
 
 const toggleMusic = () => {
@@ -94,7 +96,7 @@ const toggleMusic = () => {
   preload="auto"
 />
 
-<div className={`invitation-pages ${isOpening ? 'is-opening' : ''}`}>
+<div className={`invitation-pages ${isOpening ? 'is-opening' : ''} ${showFirstPageText ? 'text-animation-start' : ''}`}>
   
 
   {/* PAGE 1 - GRAND INVITATION */}
@@ -106,52 +108,58 @@ const toggleMusic = () => {
       className="invitation-bg-image"
     />
 
-    <Reveal className="invitation-content">
-      <p className="bismillah">
-  بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-</p>
 
-<span className="top-ornament">✧ ❀ ✧</span>
+<Reveal className="invitation-content">
 
-      <p className="invitation-subtitle">
-        TOGETHER WITH THEIR FAMILIES
-      </p>
+  <p className="bismillah reveal-item">
+    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+  </p>
 
-<h1 className="invitation-names">
+  <span className="top-ornament reveal-item">✧ ❀ ✧</span>
 
-  <span className="person-name">
-    Hamza Hayyan
+  <p className="invitation-subtitle reveal-item">
+    TOGETHER WITH THEIR FAMILIES
+  </p>
+
+  <h1 className="invitation-names">
+    <span className="person-name reveal-item">
+      Hamza Hayyan
+    </span>
+
+    <span className="parent-name reveal-item">
+      Son of Afzal Javaid
+    </span>
+
+    <span className="ampersand reveal-item">&</span>
+
+    <span className="person-name2 reveal-item">
+      Alina Iqbal
+    </span>
+
+    <span className="parent-name reveal-item">
+      Daughter of Iqbal Ahmed (Late)
+    </span>
+  </h1>
+
+  <p className="invitation-description reveal-item">
+    REQUEST THE PLEASURE
+    <br />
+    OF YOUR COMPANY
+  </p>
+
+  <span className="bottom-ornament reveal-item">
+    ❧ ❀ ❧
   </span>
 
-  <span className="parent-name">
-    Son of Afzal Javaid
-  </span>
+</Reveal>
 
-  <span className="ampersand">
-    &
-  </span>
-
-  <span className="person-name2">
-    Alina Iqbal
-  </span>
-
-  <span className="parent-name">
-    Daughter of Iqbal Ahmed (Late)
-  </span>
-
-</h1>
-
-      <p className="invitation-description">
-        REQUEST THE PLEASURE
-        <br />
-        OF YOUR COMPANY
-      </p>
-
-      <span className="bottom-ornament">❧ ❀ ❧</span>
-   </Reveal>
 <div className="scroll-indicator">
-  <span>SCROLL TO EXPLORE</span>
-  <span className="scroll-arrow">⌄</span>
+  <span className="reveal-item">
+    SCROLL TO EXPLORE
+  </span>
+  <span className="scroll-arrow reveal-item">
+    ⌄
+  </span>
 </div>
   </section>
 
@@ -232,49 +240,49 @@ const toggleMusic = () => {
 
 {/* PAGE 3 - FORMAL INVITATION */}
 
+
 <section className="formal-invitation">
 
-<Reveal className="formal-content">
+  <Reveal className="formal-content">
 
+    <h2>You are Invited</h2>
 
-  <h2>You are Invited</h2>
+    <p className="formal-blessing">
+      With the blessings of
+      <br />
+      Almighty Allah,
+    </p>
 
-  <p className="formal-blessing">
-    With the blessings of
-    <br />
-    Almighty Allah,
-  </p>
+    <p className="formal-message">
+      Together with their families,
+      <br />
+      we request the pleasure of
+      <br />
+      your company to celebrate
+      <br />
+      the Shalima of
+    </p>
 
-  <p className="formal-message">
-    Together with their families,
-    <br />
-    we request the pleasure of
-    <br />
-    your company to celebrate
-    <br />
-    the Shalima of
-  </p>
+    <h3 className="formal-names">
+      Hamza Hayyan
+      <br />
+      <span>&</span>
+      <br />
+      Alina Iqbal
+    </h3>
 
-  <h3 className="formal-names">
-    Hamza Hayyan
-    <br />
-    <span>&</span>
-    <br />
-    Alina Iqbal
-  </h3>
+    <p className="formal-family">
+      Son of Afzal Javaid
+      <br />
+      &
+      <br />
+      Daughter of Iqbal Ahmed (Late)
+    </p>
 
-  <p className="formal-family">
-    Son of Afzal Javaid
-    <br />
-    &
-    <br />
-    Daughter of Iqbal Ahmed (Late)
-  </p>
-
-
-</Reveal>
+  </Reveal>
 
 </section>
+
 
 
 {/* PAGE 4 - DATE REVEAL & COUNTDOWN */}

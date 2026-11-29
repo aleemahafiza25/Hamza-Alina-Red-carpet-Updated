@@ -5640,3 +5640,67 @@ and (min-height: 700px) {
   opacity: 1;
   transition-delay: 0.55s;
 }
+
+
+
+/* FIRST PAGE: ONE-BY-ONE TEXT REVEAL */
+
+.invitation-page .reveal-item {
+  opacity: 0 !important;
+  transform: translateY(14px) !important;
+  transition: opacity 0.65s ease, transform 0.65s ease !important;
+}
+
+.invitation-pages.text-animation-start
+.invitation-page .reveal-item {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Bismillah, ornaments and family subtitle */
+.invitation-content > .bismillah {
+  transition-delay: 0.15s !important;
+}
+
+.invitation-content > .top-ornament {
+  transition-delay: 0.65s !important;
+}
+
+.invitation-content > .invitation-subtitle {
+  transition-delay: 1.15s !important;
+}
+
+/* Couple names and family details */
+.invitation-content h1 > .person-name {
+  transition-delay: 1.65s !important;
+}
+
+.invitation-content h1 > .parent-name:nth-child(2) {
+  transition-delay: 2.15s !important;
+}
+
+.invitation-content h1 > .ampersand {
+  transition-delay: 2.65s !important;
+}
+
+.invitation-content h1 > .person-name2 {
+  transition-delay: 3.15s !important;
+}
+
+.invitation-content h1 > .parent-name:nth-child(5) {
+  transition-delay: 3.65s !important;
+}
+
+/* Invitation message and bottom ornament */
+.invitation-content > .invitation-description {
+  transition-delay: 4.15s !important;
+}
+
+.invitation-content > .bottom-ornament {
+  transition-delay: 4.65s !important;
+}
+
+/* Scroll indicator */
+.invitation-page .scroll-indicator .reveal-item {
+  transition-delay: 5.15s !important;
+}
