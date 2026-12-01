@@ -126,9 +126,11 @@ const toggleMusic = () => {
       Hamza Hayyan
     </span>
 
-    <span className="parent-name reveal-item">
-      Son of Afzal Javaid
-    </span>
+<span className="parent-name reveal-item">
+  Son of Afzal Javaid &
+  <br />
+ Fatima Naeema
+</span>
 
     <span className="ampersand reveal-item">&</span>
 
@@ -136,9 +138,11 @@ const toggleMusic = () => {
       Alina Iqbal
     </span>
 
-    <span className="parent-name reveal-item">
-      Daughter of Iqbal Ahmed (Late)
-    </span>
+<span className="parent-name reveal-item">
+  Daughter of Iqbal Ahmed (Late) &
+  <br />
+ Fatima Samina Iqbal
+</span>
   </h1>
 
   <p className="invitation-description reveal-item">
@@ -271,13 +275,16 @@ const toggleMusic = () => {
       Alina Iqbal
     </h3>
 
-    <p className="formal-family">
-      Son of Afzal Javaid
-      <br />
-      &
-      <br />
-      Daughter of Iqbal Ahmed (Late)
-    </p>
+<span className="parent-name reveal-item">
+  Son of Afzal Javaid &
+  <br />
+ Fatima Naeema
+</span>
+<span className="parent-name reveal-item">
+  Daughter of Iqbal Ahmed (Late) &
+  <br />
+ Fatima Samina Iqbal
+</span>
 
   </Reveal>
 
