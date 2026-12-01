@@ -127,7 +127,7 @@ const toggleMusic = () => {
     </span>
 
 <span className="parent-name reveal-item">
-  Son of Afzal Javaid &
+  S/O Afzal Javaid &
   <br />
  Fatima Naeema
 </span>
@@ -139,7 +139,7 @@ const toggleMusic = () => {
     </span>
 
 <span className="parent-name reveal-item">
-  Daughter of Iqbal Ahmed (Late) &
+  D/O Iqbal Ahmed (Late) &
   <br />
  Fatima Samina Iqbal
 </span>
@@ -276,12 +276,12 @@ const toggleMusic = () => {
     </h3>
 
 <span className="parent-name reveal-item">
-  Son of Afzal Javaid &
+  S/O Afzal Javaid &
   <br />
  Fatima Naeema
 </span>
 <span className="parent-name reveal-item">
-  Daughter of Iqbal Ahmed (Late) &
+  D/O Iqbal Ahmed (Late) &
   <br />
  Fatima Samina Iqbal
 </span>
