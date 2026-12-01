@@ -5761,3 +5761,47 @@ and (min-height: 700px) {
   width: max-content;
   text-align: center;
 }
+
+
+
+/* PAGE 3: SLIGHTLY SMALLER TEXT + MOVE CONTENT UP */
+
+.formal-content {
+  position: relative !important;
+  top: -2vh;
+  gap: clamp(0.4rem, 1.2vh, 0.8rem) !important;
+}
+
+.formal-content h2 {
+  font-size: clamp(30px, 5.5vw, 39px) !important;
+  margin: 12px 0 18px !important;
+}
+
+.formal-content .formal-blessing {
+  font-size: clamp(17px, 3.2vw, 21px) !important;
+  line-height: 1.3 !important;
+  margin-bottom: 14px !important;
+}
+
+.formal-content .formal-message {
+  font-size: clamp(17px, 3.2vw, 20px) !important;
+  line-height: 1.35 !important;
+  margin-bottom: 15px !important;
+}
+
+.formal-content .formal-names {
+  font-size: clamp(30px, 5.5vw, 39px) !important;
+  line-height: 1.1 !important;
+  margin-bottom: 14px !important;
+}
+
+.formal-content .formal-family {
+  font-size: clamp(13px, 2.5vw, 16px) !important;
+  line-height: 1.3 !important;
+}
+
+@media (max-width: 600px) {
+  .formal-content {
+    top: -1.5vh;
+  }
+}
