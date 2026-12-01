@@ -5755,5 +5755,9 @@ and (min-height: 700px) {
 }
 
 .invitation-page .scroll-indicator {
-  transform: translateY(12px);
+  left: 50% !important;
+  right: auto !important;
+  transform: translate(-50%, 18px) !important;
+  width: max-content;
+  text-align: center;
 }
